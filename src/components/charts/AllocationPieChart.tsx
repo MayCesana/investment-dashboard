@@ -25,7 +25,7 @@ export default function AllocationPieChart({ data }: AllocationPieChartProps) {
       logo: CATEGORY_CONFIG[d.category].logo,
       value: d.value,
       color: CATEGORY_CONFIG[d.category].color,
-      percent: d.percent,
+      pct: d.percent,
     }));
 
   return (
@@ -41,7 +41,7 @@ export default function AllocationPieChart({ data }: AllocationPieChartProps) {
             outerRadius={85}
             paddingAngle={3}
             dataKey="value"
-            label={({ percent }) => `${((percent ?? 0) * 100).toFixed(0)}%`}
+            label={({ percent }) => `${((percent ?? 0) * 100).toFixed(1)}%`}
           >
             {chartData.map((entry, index) => (
               <Cell key={index} fill={entry.color} />
@@ -68,7 +68,7 @@ export default function AllocationPieChart({ data }: AllocationPieChartProps) {
             />
             <span className="text-sm text-gray-600 flex-1">{item.name}</span>
             <span className="text-sm font-medium text-gray-900">
-              {item.percent.toFixed(1)}%
+              {item.pct.toFixed(1)}%
             </span>
           </div>
         ))}
